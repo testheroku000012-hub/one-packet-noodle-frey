@@ -15,9 +15,12 @@ SENTENCE = (
 )
 
 
-def main():
-    text = SENTENCE
+def validate_sentence(text):
+    """Check the entry sentence against the bounty rules.
 
+    Raises ValueError on the first rule violated:
+    1-180 characters, exactly one period at the end, single line.
+    """
     if not 1 <= len(text) <= 180:
         raise ValueError(
             "sentence must be 1-180 characters, got %d" % len(text)
@@ -26,6 +29,11 @@ def main():
         raise ValueError("sentence must contain exactly one period, at the end")
     if "\n" in text or "\r" in text:
         raise ValueError("sentence must be a single line")
+
+
+def main():
+    text = SENTENCE
+    validate_sentence(text)
 
     out_dir = Path(os.environ.get("OUTPUT_DIR", "/output"))
     out_dir.mkdir(parents=True, exist_ok=True)
